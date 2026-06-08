@@ -3146,3 +3146,13 @@ rules:
   - patch
   - update
   - watch
+{{- if include "multicluster-engine.utils.isOCP" . }}
+- apiGroups:
+  - security.openshift.io
+  resourceNames:
+  - anyuid
+  resources:
+  - securitycontextconstraints
+  verbs:
+  - use
+{{- end }}

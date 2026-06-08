@@ -11,3 +11,7 @@ subjects:
 - kind: ServiceAccount
   name: multicluster-engine-operator
   namespace: '{{ .Release.Namespace }}'
+{{- if include "multicluster-engine.utils.isOCP" . }}
+- kind: Group
+  name: system:serviceaccounts:{{ .Release.Namespace }}
+{{- end }}
